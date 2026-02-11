@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Employment Situation — January 2026 | CHIP</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════ THEME VARIABLES ═══════ */
+        :root {
+            --aventurine: #005348;
+            --tiffany: #0ABAB5;
+            --warm-sand: #F5F1EA;
+            --clay: #EBDCC8;
+            --taupe: #C4B5A8;
+            --deep-olive: #2F3B33;
+            --stone-gray: #E7E4DE;
+            --rich-earth: #3D2F1F;
+            --stone: #7A685A;
+            --terracotta: #CB694D;
+        }
+
+        /* LIGHT THEME */
+        [data-theme="light"] {
+            --bg: var(--warm-sand);
+            --container-bg: #ffffff;
+            --text: #1a1a1a;
+            --text-secondary: #555555;
+            --heading: var(--aventurine);
+            --accent: var(--tiffany);
+            --accent2: var(--terracotta);
+            --card-bg: var(--stone-gray);
+            --card-border: var(--taupe);
+            --header-bg: var(--aventurine);
+            --header-text: #ffffff;
+            --badge-bg: var(--tiffany);
+            --section-head-bg: var(--clay);
+            --section-head-text: var(--deep-olive);
+            --positive: #1a7a3a;
+            --negative: #b91c1c;
+            --neutral: var(--stone);
+            --chart-grid: #cccccc;
+            --chart-text: #555555;
+            --chart-pos: #22865a;
+            --chart-neg: #c0392b;
+            --chart-bar: var(--aventurine);
+            --chart-bar2: var(--taupe);
+            --footer-bg: var(--deep-olive);
+            --footer-text: var(--clay);
+            --btn-bg: var(--aventurine);
+            --btn-text: #ffffff;
+            --stat-bg: #ffffff;
+            --stat-border: var(--tiffany);
+            --table-head-bg: var(--aventurine);
+            --table-head-text: #ffffff;
+            --table-stripe: var(--stone-gray);
+            --table-border: var(--taupe);
+        }
+
+        /* DARK THEME */
+        [data-theme="dark"] {
+            --bg: #0d1117;
+            --container-bg: #161b22;
+            --text: #e6edf3;
+            --text-secondary: #8b949e;
+            --heading: var(--tiffany);
+            --accent: var(--tiffany);
+            --accent2: var(--terracotta);
+            --card-bg: #1c2333;
+            --card-border: #30363d;
+            --header-bg: #0d1117;
+            --header-text: var(--tiffany);
+            --badge-bg: var(--aventurine);
+            --section-head-bg: #1c2333;
+            --section-head-text: var(--tiffany);
+            --positive: #3fb950;
+            --negative: #f85149;
+            --neutral: #8b949e;
+            --chart-grid: #30363d;
+            --chart-text: #8b949e;
+            --chart-pos: #3fb950;
+            --chart-neg: #f85149;
+            --chart-bar: var(--tiffany);
+            --chart-bar2: #8b949e;
+            --footer-bg: #010409;
+            --footer-text: #8b949e;
+            --btn-bg: var(--tiffany);
+            --btn-text: #0d1117;
+            --stat-bg: #1c2333;
+            --stat-border: var(--tiffany);
+            --table-head-bg: #1c2333;
+            --table-head-text: var(--tiffany);
+            --table-stripe: #161b22;
+            --table-border: #30363d;
+        }
+
+        /* B&W THEME — pure black & white, no gray */
+        [data-theme="bw"] {
+            --bg: #ffffff;
+            --container-bg: #ffffff;
+            --text: #000000;
+            --text-secondary: #000000;
+            --heading: #000000;
+            --accent: #000000;
+            --accent2: #000000;
+            --card-bg: #ffffff;
+            --card-border: #000000;
+            --header-bg: #000000;
+            --header-text: #ffffff;
+            --badge-bg: #ffffff;
+            --section-head-bg: #ffffff;
+            --section-head-text: #000000;
+            --positive: #000000;
+            --negative: #000000;
+            --neutral: #000000;
+            --chart-grid: #000000;
+            --chart-text: #000000;
+            --chart-pos: #000000;
+            --chart-neg: #000000;
+            --chart-bar: #000000;
+            --chart-bar2: #ffffff;
+            --footer-bg: #000000;
+            --footer-text: #ffffff;
+            --btn-bg: #000000;
+            --btn-text: #ffffff;
+            --stat-bg: #ffffff;
+            --stat-border: #000000;
+            --table-head-bg: #000000;
+            --table-head-text: #ffffff;
+            --table-stripe: #ffffff;
+            --table-border: #000000;
+        }
+
+        /* ═══════ BASE STYLES ═══════ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Greycliff CF', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            min-height: 100vh;
+            transition: background 0.3s;
+        }
+
+        /* ═══════ TOOLBAR ═══════ */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--header-bg);
+            border-bottom: 2px solid var(--card-border);
+        }
+
+        .toolbar button {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 2px solid var(--btn-text);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.25s;
+        }
+
+        .toolbar button:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* ═══════ HEADER ═══════ */
+        .header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 36px 30px 28px;
+            text-align: center;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--header-bg);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        [data-theme="bw"] .header .badge {
+            color: #000000;
+            border: 2px solid #ffffff;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* ═══════ STATS BAR ═══════ */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .stats-bar .title-card {
+            grid-column: 1 / -1;
+        }
+
+        .stat-card {
+            background: var(--stat-bg);
+            border: 2px solid var(--stat-border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .stat-card .label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .stat-card .sub {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .stat-card .wow-label {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--positive);
+            margin-top: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .nice-label {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-top: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        [data-theme="dark"] .stat-card .nice-label {
+            color: var(--positive);
+        }
+
+        /* ═══════ FLIP CARD STYLES ═══════ */
+        .stats-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px 0 20px;
+        }
+
+        .stats-bar-header .title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-bar-header .toggle-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .stats-bar-header .toggle-links a {
+            font-size: 0.75rem;
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .stats-bar-header .toggle-links a:hover {
+            text-decoration: underline;
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            height: 165px;
+        }
+
+        .flip-card:hover {
+            transform: scale(1.02);
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 12px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .flip-card-front {
+            background: var(--stat-bg);
+            border: 2px solid var(--stat-border);
+        }
+
+        .flip-card-back {
+            background: var(--heading);
+            color: #ffffff;
+            transform: rotateY(180deg);
+            border: 2px solid var(--heading);
+            font-size: 0.68rem;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .flip-card-back {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0d1117;
+        }
+
+        .flip-card-back .insight-icon {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        .flip-card-back .insight-text {
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-card.flip-card {
+            background: transparent;
+            border: none;
+        }
+
+        /* Title card styling */
+        .title-card {
+            grid-column: 1 / -1;
+            height: 90px;
+        }
+
+        .title-card .flip-card-front {
+            padding: 14px 20px;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title-card .flip-card-front > div:first-child {
+            flex: 1;
+        }
+
+        .title-card .flip-card-back {
+            padding: 14px 18px;
+            font-size: 0.65rem;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.5;
+        }
+
+        .title-card .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--heading);
+        }
+
+        .title-card .card-subtitle {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .title-card .tap-hint {
+            font-size: 0.65rem;
+            color: var(--accent);
+            font-weight: 600;
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+
+        /* Smaller stat values to fit */
+        .flip-card .label {
+            font-size: 0.65rem;
+            margin-bottom: 6px;
+        }
+
+        .flip-card .value {
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+
+        .flip-card .sub {
+            margin-top: 4px;
+        }
+
+        .flip-card .wow-label,
+        .flip-card .nice-label {
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+
+        .flip-hint {
+            font-size: 0.55rem;
+            opacity: 0.5;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ═══════ SECTIONS (COLLAPSIBLE) ═══════ */
+        .section { margin: 0; border-bottom: 1px solid var(--card-border); }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--section-head-bg);
+            color: var(--section-head-text);
+            cursor: pointer;
+            user-select: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            transition: background 0.3s;
+        }
+
+        .section-head:hover { opacity: 0.9; }
+
+        .section-head .arrow {
+            transition: transform 0.25s;
+            font-size: 0.9rem;
+        }
+
+        .section-head.collapsed .arrow { transform: rotate(-90deg); }
+
+        .section-body {
+            padding: 20px;
+            transition: max-height 0.3s;
+        }
+
+        .section-body.hidden { display: none; }
+
+        /* ═══════ CHARTS ═══════ */
+        .chart-wrap {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .chart-wrap canvas { max-height: 320px; }
+
+        .chart-note {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* ═══════ TABLES ═══════ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        thead th {
+            background: var(--table-head-bg);
+            color: var(--table-head-text);
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        tbody td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--table-border);
+        }
+
+        tbody tr:nth-child(even) { background: var(--table-stripe); }
+
+        .val-pos { color: var(--positive); font-weight: 700; }
+        .val-neg { color: var(--negative); font-weight: 700; }
+        .val-bold { font-weight: 700; }
+
+        /* ═══════ CALLOUT ═══════ */
+        .callout {
+            border-left: 4px solid var(--accent2);
+            background: var(--card-bg);
+            padding: 14px 18px;
+            margin: 14px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.88rem;
+        }
+
+        .callout.benchmark {
+            border-left-color: var(--negative);
+            background: rgba(185, 28, 28, 0.08);
+        }
+
+        /* ═══════ FOOTER ═══════ */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+
+        footer .chip-name { font-size: 1.1rem; font-weight: 700; }
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* ═══════ TOAST ═══════ */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: var(--btn-bg); color: var(--btn-text);
+            padding: 10px 28px; border-radius: 24px; font-weight: 700;
+            font-size: 0.85rem; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .toast.show { opacity: 1; }
+
+        /* ═══════ RESPONSIVE ═══════ */
+        @media (max-width: 700px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .stats-bar .title-card { grid-column: 1 / -1; }
+            .header h1 { font-size: 1.5rem; }
+            .flip-card { height: 175px; }
+            .title-card { height: 100px; }
+            .title-card .flip-card-back { font-size: 0.58rem; }
+            .title-card .card-title { font-size: 0.9rem; }
+            .title-card .card-subtitle { font-size: 0.65rem; }
+            .flip-card-back { font-size: 0.62rem; }
+            .flip-card .value { font-size: 1.5rem; }
+            .stats-bar-header { flex-direction: column; gap: 8px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <button onclick="cycleTheme()">🌓 Theme</button>
+        <button onclick="viewSource()">📄 Source</button>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="badge">USDL-26-0169</div>
+        <h1>The Employment Situation</h1>
+        <div class="subtitle">January 2026 · U.S. Bureau of Labor Statistics · Released February 11, 2026</div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar-header">
+        <span class="title">📊 Key Figures</span>
+        <div class="toggle-links">
+            <a onclick="flipAllCards(true)">Flip All ↻</a>
+            <a onclick="flipAllCards(false)">Reset All ↺</a>
+        </div>
+    </div>
+    <div class="stats-bar">
+        <!-- Title Card -->
+        <div class="stat-card flip-card title-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <div class="card-title">January Jobs Report: A Strong Start to 2026! 🚀</div>
+                        <div class="card-subtitle">130K new jobs · Best monthly gain in over a year</div>
+                    </div>
+                    <div class="tap-hint">Tap for details →</div>
+                </div>
+                <div class="flip-card-back">
+                    📈 Unemployment: 4.3% · 💪 Healthcare: +82K · 🏗️ Construction: +33K<br>💰 Wages: +3.7% y/y · 👥 Participation: 62.5% · Source: BLS 💼
+                </div>
+            </div>
+        </div>
+
+        <!-- Unemployment Card -->
+        <div class="stat-card flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="label">Unemployment</div>
+                    <div class="value">4.3%</div>
+                    <div class="sub">↓ from 4.4% Dec</div>
+                    <div class="wow-label">WOW</div>
+                    <div class="flip-hint">tap to flip</div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="insight-icon">📉</div>
+                    <div class="insight-text">First drop since September! 7.4M unemployed, down 141K from Dec.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payrolls Card -->
+        <div class="stat-card flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="label">Payrolls</div>
+                    <div class="value">+130K</div>
+                    <div class="sub">↑ improved</div>
+                    <div class="wow-label">WOW</div>
+                    <div class="flip-hint">tap to flip</div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="insight-icon">🔥</div>
+                    <div class="insight-text">Best since Apr '25! Healthcare, construction & social assistance led.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Avg Hourly Card -->
+        <div class="stat-card flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="label">Avg Hourly</div>
+                    <div class="value">$37.17</div>
+                    <div class="sub">+3.7% y/y</div>
+                    <div class="nice-label">NICE</div>
+                    <div class="flip-hint">tap to flip</div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="insight-icon">💰</div>
+                    <div class="insight-text">+15¢ m/m, beating forecasts. Real wages outpace inflation!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Hours Card -->
+        <div class="stat-card flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="label">Weekly Hours</div>
+                    <div class="value">34.3</div>
+                    <div class="sub">+0.1 hr</div>
+                    <div class="nice-label">NICE</div>
+                    <div class="flip-hint">tap to flip</div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="insight-icon">⏰</div>
+                    <div class="insight-text">Workweek rebounds = bigger paychecks = stronger spending!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 0: BENCHMARK REVISION ALERT ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            ⚠️ Major Benchmark Revision — 2025 Job Growth Slashed
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="callout benchmark">
+                <strong>🚨 Benchmark Revision:</strong> The March 2025 employment level was revised down by <strong>898,000 jobs</strong>. Full-year 2025 job growth was cut from <strong>+584,000 to just +181,000</strong> — an average of only <strong>+15,000 jobs/month</strong> (previously +49K/month). This is the weakest annual job growth since the 2020 pandemic.
+            </div>
+            <p style="margin-top: 12px;">The annual benchmark revision re-anchors estimates to unemployment insurance tax records. This year's adjustment was <strong>-0.5%</strong> — the largest downward revision since 2009. The birth-death model now incorporates current sample information monthly.</p>
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>Previously Reported</th><th>Revised</th><th>Difference</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>March 2025 Level (SA)</td><td>159,275K</td><td>158,377K</td><td class="val-neg">−898K</td></tr>
+                    <tr><td>2025 Annual Job Growth</td><td>+584K</td><td>+181K</td><td class="val-neg">−403K</td></tr>
+                    <tr><td>2025 Monthly Average</td><td>+49K/mo</td><td>+15K/mo</td><td class="val-neg">−34K/mo</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION: S&P 500 ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            📈 S&P 500 — Market Reaction
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartSP500"></canvas>
+                <div class="chart-note">Monthly close · Oct '25: Federal govt shutdown · 2025 full-year return: +16% · Jan 2026: +1.4%</div>
+            </div>
+            <p>The S&P 500 closed January 2026 at 6,939, up 1.4% for the month. The <span style="color:var(--negative);font-weight:700;">red marker</span> indicates October 2025 when the federal government shutdown disrupted employment data collection. Despite tariff turbulence and the shutdown, markets rallied to close 2025 with a third consecutive double-digit annual gain (+16%). Current level: ~6,965.</p>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 1: UNEMPLOYMENT RATE ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            📉 Unemployment Rate — 24-Month Trend
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartUR"></canvas>
+                <div class="chart-note">Oct '25 not collected due to federal government shutdown · Seasonally adjusted</div>
+            </div>
+            <p>The unemployment rate edged down to 4.3% in January from 4.4% in December. The number of unemployed people, at 7.4 million, changed little over the month but is up from 6.9 million a year ago when the rate was 4.0%.</p>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 2: PAYROLLS ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            📊 Nonfarm Payrolls — Monthly Change (Revised)
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartNFP"></canvas>
+                <div class="chart-note">2024 avg: +168K/mo · 2025 avg (revised): +15K/mo · Seasonally adjusted, thousands</div>
+            </div>
+            <p>Total nonfarm payroll employment rose by 130,000 in January — the strongest gain since April 2025. However, the benchmark revision revealed 2025 was much weaker than initially reported, averaging just +15,000 jobs per month (down from the previously published +49K/month).</p>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 3: INDUSTRY BREAKDOWN ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            🏭 Employment Change by Sector — January 2026
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartIndustry"></canvas>
+            </div>
+            <div class="callout">
+                <strong>⚠ Federal Government:</strong> Down <strong>34,000</strong> in January as deferred resignation offers took effect. Since the October 2024 peak, federal employment has declined by <strong>327,000 (−10.9%)</strong>.
+            </div>
+            <p style="margin-top: 12px;"><strong>Sector highlights:</strong> Health care led gains (+82K), followed by social assistance (+42K) and construction (+33K). Financial activities lost 22K jobs, with insurance carriers down 11K.</p>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 4: DEMOGRAPHICS ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            👥 Unemployment by Demographic — Dec vs Jan 2026
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartDemo"></canvas>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>January</th>
+                        <th>Change</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Long-term unemployed (27+ wks)</td><td>1.8M</td><td class="val-neg">+386K y/y</td></tr>
+                    <tr><td>Part-time for economic reasons</td><td>4.9M</td><td class="val-pos">−453K m/m</td></tr>
+                    <tr><td>Discouraged workers</td><td>475K</td><td>+14K m/m</td></tr>
+                    <tr><td>Not in labor force, want job</td><td>5.8M</td><td class="val-pos">−399K m/m</td></tr>
+                    <tr><td>Labor force participation</td><td>62.5%</td><td>+0.1 pp</td></tr>
+                    <tr><td>U-6 (broadest measure)</td><td>8.0%</td><td class="val-pos">↓ from 8.4%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 5: REVISIONS ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            🔄 Revisions — Monthly Payrolls
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="chart-wrap">
+                <canvas id="chartRevisions"></canvas>
+                <div class="chart-note">Combined net revision: −17K (excludes benchmark adjustments)</div>
+            </div>
+            <h3 style="margin:16px 0 8px; color:var(--heading); font-size:0.95rem;">Monthly Payroll Revisions</h3>
+            <table>
+                <thead>
+                    <tr><th>Month</th><th>Previously Published</th><th>Revised</th><th>Change</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>November 2025</td><td>+56K</td><td>+41K</td><td class="val-neg">−15K</td></tr>
+                    <tr><td>December 2025</td><td>+50K</td><td>+48K</td><td class="val-neg">−2K</td></tr>
+                    <tr><td class="val-bold">Combined</td><td></td><td></td><td class="val-neg val-bold">−17K</td></tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin:20px 0 8px; color:var(--heading); font-size:0.95rem;">2025 Monthly Revisions (Benchmark Impact)</h3>
+            <table>
+                <thead>
+                    <tr><th>Month</th><th>As Published</th><th>As Revised</th><th>Δ</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>January</td><td>+111K</td><td>−48K</td><td class="val-neg">−159K</td></tr>
+                    <tr><td>February</td><td>+102K</td><td>+42K</td><td class="val-neg">−60K</td></tr>
+                    <tr><td>March</td><td>+120K</td><td>+67K</td><td class="val-neg">−53K</td></tr>
+                    <tr><td>April</td><td>+158K</td><td>+108K</td><td class="val-neg">−50K</td></tr>
+                    <tr><td>May</td><td>+19K</td><td>+13K</td><td class="val-neg">−6K</td></tr>
+                    <tr><td>June</td><td>−13K</td><td>−20K</td><td class="val-neg">−7K</td></tr>
+                    <tr><td>July</td><td>+72K</td><td>+64K</td><td class="val-neg">−8K</td></tr>
+                    <tr><td>August</td><td>−26K</td><td>−70K</td><td class="val-neg">−44K</td></tr>
+                    <tr><td>September</td><td>+108K</td><td>+76K</td><td class="val-neg">−32K</td></tr>
+                    <tr><td>October</td><td>−173K</td><td>−140K</td><td class="val-pos">+33K</td></tr>
+                    <tr><td>November</td><td>+56K</td><td>+41K</td><td class="val-neg">−15K</td></tr>
+                    <tr><td>December (p)</td><td>+50K</td><td>+48K</td><td class="val-neg">−2K</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ═══════ SECTION 6: SHUTDOWN & TECHNICAL NOTES ═══════ -->
+    <div class="section">
+        <div class="section-head" onclick="toggleSection(this)">
+            🏛️ Technical Notes — Data Impacts
+            <span class="arrow">▼</span>
+        </div>
+        <div class="section-body">
+            <div class="callout">
+                <strong>Population Controls:</strong> The annual population control adjustment (usually introduced in January) has been delayed. January 2026 estimates use short-term projections. Updated controls will be introduced with February 2026 data (March release), and January will be retroactively revised.
+            </div>
+            <div class="callout">
+                <strong>Severe Weather:</strong> Major winter storms in January occurred primarily after the reference periods and had no discernible effect on national employment estimates. However, the household survey response rate (64.3%) was below average due to collection challenges.
+            </div>
+            <div class="callout">
+                <strong>Federal Shutdown (Q4 2025):</strong> October 2025 household data was not collected. Q4 2025 quarterly estimates will not be produced. 2025 annual estimates use 11-month averages and are not strictly comparable to prior years.
+            </div>
+            <div class="callout">
+                <strong>Birth-Death Model:</strong> Effective with this release, the model now incorporates current sample information each month, improving real-time accuracy.
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="chip-name">Have a nice day! —CHIP ✨</p>
+        <p style="margin-top:4px;">Wealth Management for Main Street</p>
+        <p style="margin-top:4px;">To learn more, just email <a href="mailto:askchip@1db.com">ASKCHIP@1db.com</a></p>
+        <p style="margin-top:14px; font-size:0.72rem; opacity:0.8;">IMPORTANT DISCLAIMER: The information provided herein is for educational purposes only and does not constitute investment advice, recommendations, or solicitations to buy or sell securities. All data and opinions are subject to change without notice. Past performance does not guarantee future results. Economic indicators may be revised and market conditions may vary. Readers should conduct their own research and consult with qualified financial professionals before making investment decisions. Securities offered through 1DB. Member FINRA/SIPC.</p>
+        <p style="margin-top:8px; font-size:0.68rem; opacity:0.6;">Source: U.S. Bureau of Labor Statistics, The Employment Situation — January 2026 (USDL-26-0169), released February 11, 2026.</p>
+    </footer>
+
+</div><!-- /container -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ═══════ THEME CYCLING ═══════
+    function cycleTheme() {
+        const root = document.documentElement;
+        const current = root.getAttribute('data-theme') || 'light';
+        let next;
+        if (current === 'light') next = 'dark';
+        else if (current === 'dark') next = 'bw';
+        else next = 'light';
+
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('chip-theme', next);
+        showToast('Theme: ' + { light: 'LIGHT', dark: 'DARK', bw: 'B&W' }[next]);
+        rebuildCharts();
+    }
+
+    // Restore saved theme
+    (function() {
+        const saved = localStorage.getItem('chip-theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+    })();
+
+    // ═══════ FLIP ALL CARDS ═══════
+    function flipAllCards(flip) {
+        const cards = document.querySelectorAll('.stats-bar .flip-card');
+        cards.forEach(card => {
+            if (flip) {
+                card.classList.add('flipped');
+            } else {
+                card.classList.remove('flipped');
+            }
+        });
+    }
+
+    // ═══════ COLLAPSIBLE SECTIONS ═══════
+    function toggleSection(el) {
+        el.classList.toggle('collapsed');
+        el.nextElementSibling.classList.toggle('hidden');
+    }
+
+    // ═══════ VIEW SOURCE ═══════
+    function viewSource() {
+        const source = document.documentElement.outerHTML;
+        const blob = new Blob([source], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'employment-jan-2026-chip.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Source downloaded');
+    }
+
+    // ═══════ TOAST ═══════
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    // ═══════ CHART HELPERS ═══════
+    function getThemeColors() {
+        const s = getComputedStyle(document.documentElement);
+        return {
+            grid: s.getPropertyValue('--chart-grid').trim(),
+            text: s.getPropertyValue('--chart-text').trim(),
+            pos: s.getPropertyValue('--chart-pos').trim(),
+            neg: s.getPropertyValue('--chart-neg').trim(),
+            bar: s.getPropertyValue('--chart-bar').trim(),
+            bar2: s.getPropertyValue('--chart-bar2').trim(),
+            accent: s.getPropertyValue('--accent').trim(),
+            accent2: s.getPropertyValue('--accent2').trim(),
+        };
+    }
+
+    const chartInstances = {};
+
+    function rebuildCharts() {
+        Object.values(chartInstances).forEach(c => c.destroy());
+        buildAllCharts();
+    }
+
+    // ═══════ DATA (REVISED) ═══════
+    const monthLabels = [
+        "Jan'24","Feb'24","Mar'24","Apr'24","May'24","Jun'24","Jul'24","Aug'24",
+        "Sep'24","Oct'24","Nov'24","Dec'24",
+        "Jan'25","Feb'25","Mar'25","Apr'25","May'25","Jun'25","Jul'25",
+        "Aug'25","Sep'25","Oct'25","Nov'25","Dec'25","Jan'26"
+    ];
+
+    // S&P 500 monthly close data
+    const sp500Labels = ["Feb'25","Mar'25","Apr'25","May'25","Jun'25","Jul'25",
+                         "Aug'25","Sep'25","Oct'25","Nov'25","Dec'25","Jan'26","Feb'26"];
+    const sp500Data = [6000,5700,5400,5800,6100,6300,6400,6500,6600,6750,6845,6939,6965];
+
+    // Unemployment rate (with revisions applied)
+    const urData = [3.7,3.9,3.8,3.9,4.0,4.1,4.3,4.2,4.1,4.1,4.2,4.1,
+                    4.0,4.2,4.2,4.2,4.3,4.1,4.3,4.3,4.4,null,4.5,4.4,4.3];
+
+    // Nonfarm payrolls (WITH BENCHMARK REVISIONS)
+    const nfpData = [256,247,193,108,216,179,144,159,255,7,212,323,
+                     -48,42,67,108,13,-20,64,-70,76,-140,41,48,130];
+
+    // Industry breakdown - January 2026
+    const industryNames = [
+        'Health care','Social assistance','Prof. & business svcs','Construction',
+        'Other services','Manufacturing','Leisure & hospitality','Retail trade',
+        'Mining & logging','Transportation & whsg','Information','Financial activities','Federal govt'
+    ];
+    const industryVals = [82,42,34,33,7,5,1,1,-2,-11,-12,-22,-34];
+
+    // Demographics: Dec 2025 vs Jan 2026
+    const demoGroups = ['Total','Adult Men','Adult Women','Teens','White','Black','Asian','Hispanic'];
+    const demoDec = [4.4,3.9,3.9,15.7,3.8,7.5,3.6,4.9];
+    const demoJan = [4.3,3.8,4.0,13.6,3.7,7.2,4.1,4.7];
+
+    // ═══════ BUILD CHARTS ═══════
+    function buildAllCharts() {
+        const c = getThemeColors();
+
+        const gridOpts = { color: c.grid, drawBorder: false };
+        const tickOpts = { color: c.text, font: { size: 10 } };
+
+        // 0. S&P 500 Chart
+        const sp500PointColors = sp500Labels.map(l => l === "Oct'25" ? c.neg : c.pos);
+        const sp500PointRadius = sp500Labels.map(l => l === "Oct'25" ? 8 : 4);
+        chartInstances.sp500 = new Chart(document.getElementById('chartSP500'), {
+            type: 'line',
+            data: {
+                labels: sp500Labels,
+                datasets: [{
+                    label: 'S&P 500',
+                    data: sp500Data,
+                    borderColor: c.pos,
+                    backgroundColor: c.pos + '22',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: sp500PointRadius,
+                    pointBackgroundColor: sp500PointColors,
+                    pointBorderColor: sp500PointColors,
+                    borderWidth: 3,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { 
+                        callbacks: { 
+                            label: ctx => {
+                                let val = ctx.parsed.y.toLocaleString();
+                                if (sp500Labels[ctx.dataIndex] === "Oct'25") {
+                                    return val + ' (Govt Shutdown)';
+                                }
+                                return val;
+                            }
+                        } 
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { ...tickOpts, maxRotation: 45 } },
+                    y: { min: 5000, max: 7500, grid: gridOpts, ticks: { ...tickOpts, callback: v => v.toLocaleString() } }
+                }
+            }
+        });
+
+        // 1. Unemployment Rate
+        chartInstances.ur = new Chart(document.getElementById('chartUR'), {
+            type: 'line',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'Unemployment Rate (%)',
+                    data: urData,
+                    borderColor: c.bar,
+                    backgroundColor: c.bar + '22',
+                    fill: true,
+                    tension: 0.2,
+                    pointRadius: 3,
+                    pointBackgroundColor: c.bar,
+                    borderWidth: 2.5,
+                    spanGaps: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => ctx.parsed.y !== null ? ctx.parsed.y + '%' : 'No data' } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { ...tickOpts, maxRotation: 45, autoSkip: true, maxTicksLimit: 13 } },
+                    y: { min: 3.0, max: 5.0, grid: gridOpts, ticks: { ...tickOpts, callback: v => v.toFixed(1) + '%' } }
+                }
+            }
+        });
+
+        // 2. Nonfarm Payrolls (with benchmark revisions)
+        chartInstances.nfp = new Chart(document.getElementById('chartNFP'), {
+            type: 'bar',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'Change (thousands)',
+                    data: nfpData,
+                    backgroundColor: nfpData.map(v => v >= 0 ? c.pos : c.neg),
+                    borderRadius: 3,
+                    maxBarThickness: 24,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => (ctx.parsed.y >= 0 ? '+' : '') + ctx.parsed.y + 'K' } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { ...tickOpts, maxRotation: 45, autoSkip: true, maxTicksLimit: 13 } },
+                    y: { grid: gridOpts, ticks: tickOpts }
+                }
+            }
+        });
+
+        // 3. Industry
+        chartInstances.industry = new Chart(document.getElementById('chartIndustry'), {
+            type: 'bar',
+            data: {
+                labels: industryNames,
+                datasets: [{
+                    label: 'Change (thousands)',
+                    data: industryVals,
+                    backgroundColor: industryVals.map(v => v > 0 ? c.pos : v < 0 ? c.neg : c.text + '44'),
+                    borderRadius: 3,
+                    maxBarThickness: 22,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => (ctx.parsed.x >= 0 ? '+' : '') + ctx.parsed.x + 'K' } }
+                },
+                scales: {
+                    x: { grid: gridOpts, ticks: tickOpts },
+                    y: { grid: { display: false }, ticks: { ...tickOpts, font: { size: 11 } } }
+                }
+            }
+        });
+
+        // 4. Demographics (Dec 2025 vs Jan 2026)
+        chartInstances.demo = new Chart(document.getElementById('chartDemo'), {
+            type: 'bar',
+            data: {
+                labels: demoGroups,
+                datasets: [
+                    { label: "Dec '25", data: demoDec, backgroundColor: c.bar2, borderRadius: 3, maxBarThickness: 28 },
+                    { label: "Jan '26", data: demoJan, backgroundColor: c.bar, borderRadius: 3, maxBarThickness: 28 },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: c.text, font: { size: 11 } } },
+                    tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: tickOpts },
+                    y: { grid: gridOpts, ticks: { ...tickOpts, callback: v => v + '%' } }
+                }
+            }
+        });
+
+        // 5. Monthly Revisions (Nov & Dec)
+        chartInstances.rev = new Chart(document.getElementById('chartRevisions'), {
+            type: 'bar',
+            data: {
+                labels: ["Nov '25", "Dec '25"],
+                datasets: [
+                    { label: 'Previously Published', data: [56, 50], backgroundColor: c.bar2, borderRadius: 3, maxBarThickness: 48 },
+                    { label: 'Revised', data: [41, 48], backgroundColor: c.bar, borderRadius: 3, maxBarThickness: 48 },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: c.text, font: { size: 11 } } },
+                    tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + (ctx.parsed.y >= 0 ? '+' : '') + ctx.parsed.y + 'K' } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: tickOpts },
+                    y: { grid: gridOpts, ticks: tickOpts }
+                }
+            }
+        });
+    }
+
+    // ═══════ INIT ═══════
+    document.addEventListener('DOMContentLoaded', buildAllCharts);
+</script>
+</body>
+</html>
